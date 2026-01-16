@@ -1,0 +1,306 @@
+2026-01-17 01:38:45 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:38:49 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 01:45:43 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:45:44 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 01:45:44 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 01:45:44 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 01:48:26 | INFO     | src.api.routes:create_scan:29 - New scan request for http://httpbin.org/get?id=1
+2026-01-17 01:48:26 | INFO     | src.agents.orchestrator:execute_scan:39 - 🚀 Starting scan 1 on http://httpbin.org/get?id=1
+2026-01-17 01:48:26 | INFO     | src.agents.orchestrator:execute_scan:46 - 📡 Phase 1: Reconnaissance
+2026-01-17 01:48:27 | INFO     | src.agents.reconnaissance_agent:crawl_application:57 - Crawled 1 endpoints
+2026-01-17 01:48:29 | INFO     | src.agents.orchestrator:_reconnaissance:110 - Found 1 endpoints
+2026-01-17 01:48:29 | INFO     | src.agents.orchestrator:execute_scan:50 - 🔍 Phase 2: Vulnerability Scanning
+2026-01-17 01:48:29 | INFO     | src.agents.orchestrator:_scan:126 - Scanning 1 targets for ['sql_injection', 'xss', 'idor', 'ssrf']
+2026-01-17 01:48:29 | INFO     | src.agents.orchestrator:_scan:132 - Running sql_injection scanner
+2026-01-17 01:48:29 | INFO     | src.scanners.sql_injection:scan:58 - 🔍 Starting SQL injection scan on http://httpbin.org/get?id=1
+2026-01-17 01:48:34 | INFO     | src.scanners.sql_injection:scan:90 - No SQL injection found
+2026-01-17 01:48:34 | INFO     | src.agents.orchestrator:_scan:132 - Running xss scanner
+2026-01-17 01:48:34 | INFO     | src.scanners.xss:scan:23 - 🔍 Starting XSS scan on http://httpbin.org/get?id=1
+2026-01-17 01:48:36 | SUCCESS  | src.scanners.xss:scan:35 - ✅ Reflected XSS in id
+2026-01-17 01:48:36 | SUCCESS  | src.agents.orchestrator:_scan:141 - Found: Reflected XSS in 'id'
+2026-01-17 01:48:36 | INFO     | src.agents.orchestrator:_scan:132 - Running idor scanner
+2026-01-17 01:48:36 | INFO     | src.scanners.idor:scan:22 - 🔍 Starting IDOR scan on http://httpbin.org/get?id=1
+2026-01-17 01:48:37 | INFO     | src.scanners.idor:scan:40 - No IDOR found
+2026-01-17 01:48:37 | INFO     | src.agents.orchestrator:_scan:132 - Running ssrf scanner
+2026-01-17 01:48:37 | INFO     | src.scanners.ssrf:scan:21 - 🔍 Starting SSRF scan on http://httpbin.org/get?id=1
+2026-01-17 01:48:37 | INFO     | src.agents.orchestrator:execute_scan:55 - ✅ Phase 3: Verification
+2026-01-17 01:48:37 | INFO     | src.agents.orchestrator:execute_scan:59 - 📊 Phase 4: Report Generation
+2026-01-17 01:48:38 | INFO     | src.models.llm_interface:_initialize:305 - ⚠️  Using rule-based detection (no AI)
+2026-01-17 01:48:38 | SUCCESS  | src.agents.orchestrator:execute_scan:70 - ✅ Scan complete. Found 1 vulnerabilities
+2026-01-17 01:49:29 | INFO     | src.api.routes:create_scan:29 - New scan request for www.google.com
+2026-01-17 01:49:30 | INFO     | src.agents.orchestrator:execute_scan:39 - 🚀 Starting scan 2 on www.google.com
+2026-01-17 01:49:30 | INFO     | src.agents.orchestrator:execute_scan:46 - 📡 Phase 1: Reconnaissance
+2026-01-17 01:49:30 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:32 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:34 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:34 | ERROR    | src.agents.reconnaissance_agent:crawl_application:55 - Error crawling www.google.com: RetryError[<Future at 0x108c73ca0 state=finished raised InvalidUrlClientError>]
+2026-01-17 01:49:34 | INFO     | src.agents.reconnaissance_agent:crawl_application:57 - Crawled 0 endpoints
+2026-01-17 01:49:34 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:36 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:38 | ERROR    | src.utils.http_client:request:85 - Request failed: GET www.google.com - www.google.com
+2026-01-17 01:49:38 | ERROR    | src.agents.orchestrator:execute_scan:82 - ❌ Scan failed: RetryError[<Future at 0x108c66820 state=finished raised InvalidUrlClientError>]
+2026-01-17 01:49:38 | ERROR    | src.api.routes:run_scan:72 - Scan 2 failed: RetryError[<Future at 0x108c66820 state=finished raised InvalidUrlClientError>]
+2026-01-17 01:55:34 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:55:35 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 01:55:35 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 01:55:35 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 01:55:36 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:57:44 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:57:46 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:59:51 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 01:59:53 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:01:00 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:01:00 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:01:00 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:01:00 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:01:29 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:01:29 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:01:29 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:01:29 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:01:30 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:01:31 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:01:31 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:01:31 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:02:29 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:02:29 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:02:29 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:02:29 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:02:36 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:02:37 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:02:37 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:02:37 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:02:38 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:02:39 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:02:39 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:02:39 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:03:30 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:03:30 | INFO     | src.main:startup_event:34 - 🚀 BugBountyAI starting up...
+2026-01-17 02:03:30 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:03:30 | INFO     | src.main:startup_event:40 - ✅ Database initialized
+2026-01-17 02:03:38 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:03:38 | INFO     | src.main:startup:50 - Application starting
+2026-01-17 02:03:38 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:03:38 | INFO     | src.main:startup:55 - Database initialized
+2026-01-17 02:03:45 | INFO     | src.utils.logger:setup_logger:44 - 🚀 Logger initialized
+2026-01-17 02:03:45 | INFO     | src.main:startup:50 - Application starting
+2026-01-17 02:03:45 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:03:45 | INFO     | src.main:startup:55 - Database initialized
+2026-01-17 02:03:47 | INFO     | src.main:startup:50 - Application starting
+2026-01-17 02:03:47 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:03:47 | INFO     | src.main:startup:55 - Database initialized
+2026-01-17 02:05:40 | INFO     | src.main:startup:50 - Application starting
+2026-01-17 02:05:40 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:05:40 | INFO     | src.main:startup:55 - Database initialized
+2026-01-17 02:07:06 | INFO     | src.api.routes:create_scan:50 - Scan request: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:07:06 | INFO     | src.agents.orchestrator:execute:65 - Starting scan: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:07:06 | INFO     | src.agents.orchestrator:execute:73 - Phase 1: Reconnaissance
+2026-01-17 02:07:06 | INFO     | src.agents.reconnaissance_agent:crawl:48 - Starting crawl: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:07:15 | INFO     | src.agents.reconnaissance_agent:crawl:91 - Crawl complete: 23 endpoints discovered
+2026-01-17 02:07:16 | INFO     | src.agents.orchestrator:_reconnaissance:156 - Discovered 23 endpoints, 22 testable targets
+2026-01-17 02:07:16 | INFO     | src.agents.orchestrator:execute:81 - Phase 2: Vulnerability scanning
+2026-01-17 02:07:16 | INFO     | src.agents.orchestrator:_scan:176 - Running 4 scanners on 22 targets
+2026-01-17 02:07:16 | INFO     | src.agents.orchestrator:_scan:179 - Running sql_injection scanner
+2026-01-17 02:07:16 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:07:17 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:07:17 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: cat
+2026-01-17 02:07:17 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:07:43 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:07:43 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:07:57 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:07:57 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/guestbook.php
+2026-01-17 02:08:02 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 3 findings
+2026-01-17 02:08:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: name
+2026-01-17 02:08:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: text
+2026-01-17 02:08:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: submit
+2026-01-17 02:08:02 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:08:02 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:08:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:08:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: goButton
+2026-01-17 02:08:02 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:08:03 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:08:03 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: artist
+2026-01-17 02:08:03 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:08:04 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:08:04 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:08:04 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: goButton
+2026-01-17 02:08:04 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:08:18 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:08:18 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:08:18 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:08:18 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:08:18 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: test
+2026-01-17 02:08:18 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:08:45 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:08:45 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:09:35 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:09:35 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:10:04 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:10:04 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/product.php
+2026-01-17 02:10:04 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:10:04 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: pic
+2026-01-17 02:10:04 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/cart.php
+2026-01-17 02:10:30 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:10:30 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:10:55 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:10:55 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:11:02 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:11:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:11:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: goButton
+2026-01-17 02:11:02 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:11:02 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:11:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:11:02 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: goButton
+2026-01-17 02:11:02 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:11:03 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:11:03 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: uname
+2026-01-17 02:11:03 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: pass
+2026-01-17 02:11:03 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:11:28 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:11:28 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:11:56 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:11:56 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/secured/newuser.php
+2026-01-17 02:12:05 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 9 findings
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: uuname
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: upass
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: upass2
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: urname
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: ucc
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: uemail
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: uphone
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: uaddress
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: signup
+2026-01-17 02:12:05 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:05 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 2 findings
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: searchFor
+2026-01-17 02:12:05 | INFO     | src.agents.orchestrator:_scan:188 - Found: Error-Based SQL Injection: goButton
+2026-01-17 02:12:06 | INFO     | src.agents.orchestrator:_scan:179 - Running xss scanner
+2026-01-17 02:12:06 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:12:07 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:12:07 | INFO     | src.agents.orchestrator:_scan:188 - Found: Reflected XSS: cat
+2026-01-17 02:12:07 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:08 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:08 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:12:08 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:12:08 | INFO     | src.agents.orchestrator:_scan:188 - Found: Reflected XSS: file
+2026-01-17 02:12:08 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/guestbook.php
+2026-01-17 02:12:09 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:09 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:10 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:10 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:12:11 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:12:11 | INFO     | src.agents.orchestrator:_scan:188 - Found: Reflected XSS: artist
+2026-01-17 02:12:11 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:12 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:12 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:12 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:12 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:12:13 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:13 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:13 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:13 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:14 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:14 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:15 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:15 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/product.php
+2026-01-17 02:12:17 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:12:17 | INFO     | src.agents.orchestrator:_scan:188 - Found: Reflected XSS: pic
+2026-01-17 02:12:17 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/cart.php
+2026-01-17 02:12:18 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:18 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:18 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:18 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:19 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:19 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:19 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:19 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:21 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:21 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:21 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:21 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:22 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:22 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/secured/newuser.php
+2026-01-17 02:12:24 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:24 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:25 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:12:25 | INFO     | src.agents.orchestrator:_scan:179 - Running idor scanner
+2026-01-17 02:12:25 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:12:28 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:12:28 | INFO     | src.agents.orchestrator:_scan:188 - Found: IDOR Vulnerability: cat
+2026-01-17 02:12:28 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:28 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:12:29 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:12:29 | INFO     | src.agents.orchestrator:_scan:188 - Found: IDOR via Enumeration: file
+2026-01-17 02:12:29 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/guestbook.php
+2026-01-17 02:12:29 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:29 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:12:31 | INFO     | src.agents.orchestrator:_scan:188 - Found: IDOR Vulnerability: artist
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:31 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/product.php
+2026-01-17 02:12:34 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:12:34 | INFO     | src.agents.orchestrator:_scan:188 - Found: IDOR Vulnerability: pic
+2026-01-17 02:12:34 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/cart.php
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 0 findings
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/secured/newuser.php
+2026-01-17 02:12:45 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.agents.orchestrator:_scan:179 - Running ssrf scanner
+2026-01-17 02:12:45 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:12:45 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:45 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:191 - SSRF scan complete: 1 findings
+2026-01-17 02:12:47 | INFO     | src.agents.orchestrator:_scan:188 - Found: SSRF: Internal Network Access via file
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/guestbook.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/product.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/cart.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/userinfo.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/secured/newuser.php
+2026-01-17 02:12:47 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php?test=query
+2026-01-17 02:12:47 | INFO     | src.agents.orchestrator:execute:86 - Phase 3: Verification
+2026-01-17 02:12:47 | INFO     | src.agents.orchestrator:_verify:210 - Verified 29 of 38 findings
+2026-01-17 02:12:47 | INFO     | src.agents.orchestrator:execute:90 - Phase 4: Reporting
+2026-01-17 02:12:47 | INFO     | src.agents.orchestrator:execute:98 - Scan complete: 29 vulnerabilities found
+2026-01-17 02:16:15 | INFO     | src.main:startup:50 - Application starting
+2026-01-17 02:16:15 | INFO     | src.database.init_db:init_database:16 - ✅ Database initialized successfully
+2026-01-17 02:16:15 | INFO     | src.main:startup:55 - Database initialized
+2026-01-17 02:17:08 | INFO     | src.api.routes:create_scan:50 - Scan request: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:17:08 | INFO     | src.agents.orchestrator:execute:44 - Scan started: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:17:08 | INFO     | src.agents.orchestrator:_create_targets:107 - Created 1 scan targets with 1 parameters
+2026-01-17 02:17:08 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running sql_injection scanner
+2026-01-17 02:17:08 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:17:09 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:17:09 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Error-Based SQL Injection: cat (critical)
+2026-01-17 02:17:09 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running xss scanner
+2026-01-17 02:17:09 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:17:11 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:17:11 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Reflected XSS: cat (medium)
+2026-01-17 02:17:11 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running idor scanner
+2026-01-17 02:17:11 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:17:14 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:17:14 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: IDOR Vulnerability: cat (high)
+2026-01-17 02:17:14 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running ssrf scanner
+2026-01-17 02:17:14 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:17:15 | INFO     | src.agents.orchestrator:execute:71 - Scan completed: 3 vulnerabilities in 6s

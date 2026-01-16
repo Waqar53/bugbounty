@@ -1,0 +1,68 @@
+2026-01-17 02:03:47 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:05:39 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:06:02 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:06:03 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:06:04 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:06:04 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:06:04 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:15:04 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:15:04 | INFO     | src.agents.orchestrator:execute:44 - Scan started: http://testphp.vulnweb.com/listproducts.php?cat=1
+2026-01-17 02:15:04 | INFO     | src.agents.orchestrator:_create_targets:107 - Created 1 scan targets with 1 parameters
+2026-01-17 02:15:04 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running sql_injection scanner
+2026-01-17 02:15:04 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:15:05 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:15:05 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Error-Based SQL Injection: cat (critical)
+2026-01-17 02:15:05 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running xss scanner
+2026-01-17 02:15:05 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/listproducts.php
+2026-01-17 02:15:06 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:15:06 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Reflected XSS: cat (medium)
+2026-01-17 02:15:07 | INFO     | src.agents.orchestrator:execute:71 - Scan completed: 2 vulnerabilities in 2s
+2026-01-17 02:16:14 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:22:58 | INFO     | src.utils.logger:setup_logger:41 - Logger initialized
+2026-01-17 02:22:59 | INFO     | src.agents.orchestrator:execute:44 - Scan started: http://testphp.vulnweb.com/artists.php?artist=1
+2026-01-17 02:22:59 | INFO     | src.agents.orchestrator:_create_targets:107 - Created 1 scan targets with 1 parameters
+2026-01-17 02:22:59 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running sql_injection scanner
+2026-01-17 02:22:59 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:23:00 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 1 findings
+2026-01-17 02:23:00 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Error-Based SQL Injection: artist (critical)
+2026-01-17 02:23:00 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running xss scanner
+2026-01-17 02:23:00 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:23:01 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:23:01 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running idor scanner
+2026-01-17 02:23:01 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:23:04 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: IDOR Vulnerability: artist (high)
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running ssrf scanner
+2026-01-17 02:23:04 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/artists.php
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:execute:71 - Scan completed: 2 vulnerabilities in 5s
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:execute:44 - Scan started: http://testphp.vulnweb.com/showimage.php?file=./pictures/1.jpg
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:_create_targets:107 - Created 1 scan targets with 1 parameters
+2026-01-17 02:23:04 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running sql_injection scanner
+2026-01-17 02:23:04 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:23:19 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:23:19 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running xss scanner
+2026-01-17 02:23:19 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:23:20 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 1 findings
+2026-01-17 02:23:20 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: Reflected XSS: file (medium)
+2026-01-17 02:23:20 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running idor scanner
+2026-01-17 02:23:20 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:23:22 | INFO     | src.scanners.idor:scan:89 - IDOR scan complete: 1 findings
+2026-01-17 02:23:22 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: IDOR via Enumeration: file (high)
+2026-01-17 02:23:22 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running ssrf scanner
+2026-01-17 02:23:22 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/showimage.php
+2026-01-17 02:23:23 | INFO     | src.scanners.ssrf:scan:191 - SSRF scan complete: 1 findings
+2026-01-17 02:23:23 | INFO     | src.agents.orchestrator:_run_scanners:131 - FOUND: SSRF: Internal Network Access via file (high)
+2026-01-17 02:23:24 | INFO     | src.agents.orchestrator:execute:71 - Scan completed: 3 vulnerabilities in 19s
+2026-01-17 02:23:24 | INFO     | src.agents.orchestrator:execute:44 - Scan started: http://testphp.vulnweb.com/search.php?searchFor=test
+2026-01-17 02:23:24 | INFO     | src.agents.orchestrator:_create_targets:107 - Created 1 scan targets with 1 parameters
+2026-01-17 02:23:24 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running sql_injection scanner
+2026-01-17 02:23:24 | INFO     | src.scanners.sql_injection:scan:165 - SQL injection scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:23:38 | INFO     | src.scanners.sql_injection:scan:196 - SQL injection scan complete: 0 findings
+2026-01-17 02:23:38 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running xss scanner
+2026-01-17 02:23:38 | INFO     | src.scanners.xss:scan:104 - XSS scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:23:38 | INFO     | src.scanners.xss:scan:132 - XSS scan complete: 0 findings
+2026-01-17 02:23:39 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running idor scanner
+2026-01-17 02:23:39 | INFO     | src.scanners.idor:scan:65 - IDOR scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:23:39 | INFO     | src.agents.orchestrator:_run_scanners:118 - Running ssrf scanner
+2026-01-17 02:23:39 | INFO     | src.scanners.ssrf:scan:155 - SSRF scan: http://testphp.vulnweb.com/search.php
+2026-01-17 02:23:39 | INFO     | src.agents.orchestrator:execute:71 - Scan completed: 0 vulnerabilities in 15s

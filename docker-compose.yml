@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bugbountyai_db
+    environment:
+      POSTGRES_DB: bugbountyai
+      POSTGRES_USER: bugbounty
+      POSTGRES_PASSWORD: supersecurepassword123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - bugbounty_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: bugbountyai_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - bugbounty_network
+
+  api:
+    build: .
+    container_name: bugbountyai_api
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://bugbounty:supersecurepassword123@postgres:5432/bugbountyai
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./src:/app/src
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    networks:
+      - bugbounty_network
+
+volumes:
+  postgres_data:
+
+networks:
+  bugbounty_network:
+    driver: bridge
